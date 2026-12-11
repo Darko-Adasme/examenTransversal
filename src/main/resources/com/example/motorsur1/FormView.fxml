@@ -7,6 +7,7 @@
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="cl.duoc.motorsur.controller.FormController"
       spacing="14" prefWidth="680" styleClass="form-root">
+
     <padding>
         <Insets top="20" right="24" bottom="20" left="24"/>
     </padding>
