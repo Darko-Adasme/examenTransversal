@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.motorsur.controller.MainController" styleClass="root-pane">
+
+    <top>
+        <VBox spacing="12" styleClass="header-box">
+            <padding>
+                <Insets top="18" right="24" bottom="18" left="24"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="TALLER MECÁNICO MOTORSUR" styleClass="header-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nuevo Vehículo" onAction="#nuevo" styleClass="btn-primary"/>
+            </HBox>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Buscar:" styleClass="filter-label"/>
+                <TextField fx:id="txtBuscar" promptText="Patente, RUT o nombre del propietario..." prefWidth="320"/>
+                <Label text="Tipo:" styleClass="filter-label"/>
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="160"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="15" right="24" bottom="10" left="24"/>
+            </padding>
+            <TableView fx:id="tblVehiculos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colPatente" text="Patente" prefWidth="100"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="110"/>
+                    <TableColumn fx:id="colVehiculo" text="Vehículo" prefWidth="220"/>
+                    <TableColumn fx:id="colPropietario" text="Propietario" prefWidth="250"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="130"/>
+                    <TableColumn fx:id="colCosto" text="Costo Estimado" prefWidth="170"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="15" alignment="CENTER_LEFT" styleClass="footer-box">
+            <padding>
+                <Insets top="12" right="24" bottom="14" left="24"/>
+            </padding>
+            <Label fx:id="lblTotalRegistros" text="Vehículos mostrados: 0" styleClass="indicator-label"/>
+            <Separator orientation="VERTICAL"/>
+            <Label fx:id="lblSumaCostos" text="Suma costos estimados: $0" styleClass="indicator-label-bold"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Ver Orden" onAction="#verOrden" styleClass="btn-secondary"/>
+            <Button text="Editar" onAction="#editar" styleClass="btn-secondary"/>
+            <Button text="Eliminar" onAction="#eliminar" styleClass="btn-danger"/>
+        </HBox>
+    </bottom>
+</BorderPane>
