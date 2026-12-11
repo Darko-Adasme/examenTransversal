@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.motorsur.controller.FormController"
+      spacing="14" prefWidth="680" styleClass="form-root">
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24"/>
+    </padding>
+
+    <Label fx:id="lblTituloFormulario" text="Registrar Vehículo" styleClass="form-title"/>
+
+    <TitledPane text="1. Datos Generales del Vehículo" collapsible="false">
+        <GridPane hgap="12" vgap="10">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <Label text="Tipo Vehículo:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbTipo" prefWidth="180" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Patente:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtPatente" promptText="BCDF12 / AB1234 / BCD12" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Marca:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtMarca" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Modelo:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtModelo" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <Label text="Año Fabricación:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtAnio" promptText="1980 - actual" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Kilometraje:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtKilometraje" promptText=">= 0" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+            <Label text="Estado:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbEstado" prefWidth="180" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        </GridPane>
+    </TitledPane>
+
+    <TitledPane text="2. Datos Específicos según Tipo" collapsible="false">
+        <HBox spacing="12">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <VBox fx:id="boxAuto" spacing="6" styleClass="type-card" HBox.hgrow="ALWAYS">
+                <Label text="Auto" styleClass="card-subtitle"/>
+                <Label text="Puertas (2-5):"/>
+                <Spinner fx:id="spnPuertas" prefWidth="150"/>
+                <Label text="Combustible:"/>
+                <ComboBox fx:id="cmbCombustible" prefWidth="150"/>
+            </VBox>
+
+            <VBox fx:id="boxMotocicleta" spacing="6" styleClass="type-card" HBox.hgrow="ALWAYS">
+                <Label text="Motocicleta" styleClass="card-subtitle"/>
+                <Label text="Cilindrada (50-2000 cc):"/>
+                <TextField fx:id="txtCilindrada"/>
+                <Label text="Tipo de Uso:"/>
+                <ComboBox fx:id="cmbTipoUso" prefWidth="150"/>
+            </VBox>
+
+            <VBox fx:id="boxCamion" spacing="6" styleClass="type-card" HBox.hgrow="ALWAYS">
+                <Label text="Camión" styleClass="card-subtitle"/>
+                <Label text="Carga (0.1 - 45 ton):"/>
+                <TextField fx:id="txtCapacidadCarga"/>
+                <Label text="Ejes (2-9):"/>
+                <Spinner fx:id="spnEjes" prefWidth="150"/>
+            </VBox>
+        </HBox>
+    </TitledPane>
+
+    <TitledPane text="3. Propietario" collapsible="false">
+        <VBox spacing="8">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Seleccionar existente:"/>
+                <ComboBox fx:id="cmbPropietario" prefWidth="280"/>
+                <CheckBox fx:id="chkNuevoPropietario" text="Registrar nuevo propietario"/>
+            </HBox>
+            <VBox fx:id="boxNuevoPropietario" spacing="8">
+                <HBox spacing="10">
+                    <TextField fx:id="txtRutProp" promptText="RUT (12345678-9)" prefWidth="160"/>
+                    <TextField fx:id="txtNombreProp" promptText="Nombre Completo" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="txtTelefonoProp" promptText="Teléfono (9 dígitos)" prefWidth="150"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </TitledPane>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#cancelar" styleClass="btn-secondary"/>
+        <Button text="Guardar Vehículo" onAction="#guardar" styleClass="btn-primary"/>
+    </HBox>
+</VBox>
