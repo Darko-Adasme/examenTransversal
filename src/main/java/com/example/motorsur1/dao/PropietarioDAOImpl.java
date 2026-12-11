@@ -1,4 +1,4 @@
-package DAO;
+package com.example.motorsur1.dao;
 
 import com.example.motorsur1.bbdd.ConexionBD;
 import com.example.motorsur1.bbdd.PersistenciaException;
