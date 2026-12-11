@@ -1,9 +1,9 @@
 package com.example.motorsur1.controller;
 
-import cl.duoc.motorsur.bbdd.PersistenciaException;
-import cl.duoc.motorsur.exception.NegocioException;
-import cl.duoc.motorsur.model.*;
-import cl.duoc.motorsur.service.TallerService;
+import com.example.motorsur1.bbdd.PersistenciaException;
+import com.example.motorsur1.exception.NegocioException;
+import com.example.motorsur1.model.*;
+import com.example.motorsur1.service.TallerService;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;

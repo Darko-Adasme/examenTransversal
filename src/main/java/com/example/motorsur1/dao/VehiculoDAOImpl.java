@@ -1,8 +1,8 @@
 package com.example.motorsur1.dao;
 
-import cl.duoc.motorsur.bbdd.ConexionBD;
-import cl.duoc.motorsur.bbdd.PersistenciaException;
-import cl.duoc.motorsur.model.*;
+import com.example.motorsur1.bbdd.ConexionBD;
+import com.example.motorsur1.bbdd.PersistenciaException;
+import com.example.motorsur1.model.*;
 import com.example.motorsur1.model.Vehiculo;
 
 import java.sql.*;

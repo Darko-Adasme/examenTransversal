@@ -1,6 +1,9 @@
 package com.example.motorsur1.controller;
 
 import com.example.motorsur1.bbdd.PersistenciaException;
+import com.example.motorsur1.exception.NegocioException;
+import com.example.motorsur1.model.Vehiculo;
+import com.example.motorsur1.service.TallerService;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -14,6 +17,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.URL;
 import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.Optional;
@@ -193,7 +197,7 @@ public class MainController {
 
     private void abrirFormulario(Vehiculo vehiculoEditar) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/motorsur/view/FormView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/motorsur1/FormView.fxml"));
             Parent root = loader.load();
 
             FormController controller = loader.getController();
@@ -203,7 +207,9 @@ public class MainController {
             stage.setTitle(vehiculoEditar == null ? "Registrar Vehículo - MotorSur" : "Editar Vehículo - " + vehiculoEditar.getPatente());
             stage.initModality(Modality.APPLICATION_MODAL);
             Scene scene = new Scene(root);
-            scene.getStylesheets().add(getClass().getResource("/cl/duoc/motorsur/css/styles.css").toExternalForm());
+            URL resource = getClass().getResource("/com/example/motorsur1/css/styles.css");
+            assert resource != null;
+            scene.getStylesheets().add(resource.toExternalForm());
             stage.setScene(scene);
             stage.showAndWait();
 

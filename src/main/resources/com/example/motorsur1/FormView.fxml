@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="cl.duoc.motorsur.controller.FormController"
+      fx:controller="com.example.motorsur1.controller.FormController"
       spacing="14" prefWidth="680" styleClass="form-root">
 
     <padding>

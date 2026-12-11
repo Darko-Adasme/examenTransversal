@@ -1,6 +1,6 @@
 package com.example.motorsur1.dao;
 
-import cl.duoc.motorsur.model.Vehiculo;
+import com.example.motorsur1.model.Vehiculo;
 import java.util.List;
 import java.util.Optional;
 

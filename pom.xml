@@ -65,7 +65,7 @@
                     <execution>
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>cl.duoc.motorsur/cl.duoc.motorsur.MotorSurApplication</mainClass>
+                            <mainClass>com.example.motorsur1/com.example.motorsur1.MotorSurApplication</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>

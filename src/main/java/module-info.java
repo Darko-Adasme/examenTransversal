@@ -5,5 +5,7 @@ module com.example.motorsur1 {
 
 
     opens com.example.motorsur1 to javafx.fxml;
+    opens com.example.motorsur1.controller to javafx.fxml;
+    opens com.example.motorsur1.model to javafx.base;
     exports com.example.motorsur1;
 }
